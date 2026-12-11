@@ -121,15 +121,16 @@ export default function ManageAccounts({ back = '/assistant' }) {
 
     // Phase 15: Re-upload employee pictures. Replaces their face template.
   function onReuploadFilesChosen(e) {
-    const chosen = Array.from(e.target.files || [])
-    if (chosen.length === 0) return
-    if (chosen.length > 10) {
-      setError('Please select at most 10 photos.')
-      return
-    }
-    setReuploadFiles(chosen)
-    setError('')
+  const chosen = Array.from(e.target.files || [])
+  if (chosen.length === 0) return
+  if (chosen.length > 10) {
+    setError('Please select at most 10 photos.')
+    return
   }
+  setReuploadFiles(chosen)
+  setError('')
+  setReuploadChoice(false)  // close the picker modal now that we have files
+}
 
   async function doReupload() {
     if (reuploadFiles.length === 0) {
@@ -352,9 +353,9 @@ export default function ManageAccounts({ back = '/assistant' }) {
                       type="file"
                       accept="image/*"
                       multiple
-                      capture="user"
+                      capture="environment"
                       onChange={onReuploadFilesChosen}
-                      className="hidden"
+                      className="sr-only"
                       id={`reupload-camera-${edit.external_id}`}
                     />
                     <input
@@ -362,7 +363,7 @@ export default function ManageAccounts({ back = '/assistant' }) {
                       accept="image/*"
                       multiple
                       onChange={onReuploadFilesChosen}
-                      className="hidden"
+                      className="sr-only"
                       id={`reupload-gallery-${edit.external_id}`}
                     />
                     <button
@@ -441,15 +442,13 @@ export default function ManageAccounts({ back = '/assistant' }) {
                 You can select multiple photos from either source.
               </p>
               <label
-                htmlFor={`reupload-camera-${edit.external_id}`}
-                onClick={() => setReuploadChoice(false)}
-                className="block w-full text-center py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium cursor-pointer"
-              >
-                📷 Take Photo
-              </label>
+                  htmlFor={`reupload-camera-${edit.external_id}`}
+                  className="block w-full text-center py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium cursor-pointer"
+                >
+                  📷 Take Photo
+                </label>
               <label
                 htmlFor={`reupload-gallery-${edit.external_id}`}
-                onClick={() => setReuploadChoice(false)}
                 className="block w-full text-center py-3 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-sm font-medium cursor-pointer"
               >
                 🖼️ Choose from Gallery
